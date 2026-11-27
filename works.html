@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>編織作品｜Shiuan Craft</title>
+<link rel="icon" type="image/png" href="images/brand/favicon.png">
+<meta name="description" content="Shiuan Craft 的編織作品：包包、寶寶用品、配件與居家小物，可客製。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* ---------- works page ---------- */
+.wk-hero{padding:140px 0 50px;background:var(--soft);border-radius:0 0 48px 48px}
+.wk-hero h1{font-size:clamp(28px,4vw,48px);letter-spacing:.14em;line-height:1.5;color:var(--blue);margin-top:18px}
+.wk-hero .wk-intro{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-top:20px}
+.wk-hero .wk-intro p{max-width:46ch;color:var(--muted)}
+.wk-count{font-size:14px;letter-spacing:.14em;color:var(--blue)}
+.wk-bar{position:sticky;top:0;z-index:20;margin-top:10px;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:top .55s cubic-bezier(.6,0,.2,1)}
+.wk-bar.below-nav{top:72px}
+.wk-bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+.wk-tabs,.wk-flags{display:flex;gap:8px;flex-wrap:wrap}
+.wk-tabs button,.wk-flags button{padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink);transition:.25s}
+.wk-tabs button:hover,.wk-flags button:hover{border-color:var(--blue)}
+.wk-tabs button.on{background:var(--blue);border-color:var(--blue);color:#ffffff}
+.wk-flags button.on{background:var(--hydra);border-color:var(--hydra)}
+.wk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;padding:40px 0 100px}
+.wk-card{cursor:pointer;text-align:left;display:block;width:100%}
+.wk-card .ph{position:relative;aspect-ratio:4/5;border-radius:var(--r-m);box-shadow:var(--shadow-s);overflow:hidden;background:var(--greige)}
+.wk-card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.wk-card:hover img{transform:scale(1.05)}
+.wk-card .wk-tags{position:absolute;top:12px;left:12px;display:flex;gap:6px;margin:0}
+.badge{font-size:12px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--ink)}
+.badge.buy{background:var(--blue);color:#ffffff}
+.badge.custom{background:rgba(255,255,255,.92);color:var(--blue)}
+.wk-card .more{position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:var(--cream);color:var(--blue);display:grid;place-items:center;opacity:0;transform:translateY(8px);transition:.35s}
+.wk-card:hover .more{opacity:1;transform:none}
+.wk-card .info{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+.wk-card h3{font-weight:400;font-size:16px;letter-spacing:.08em}
+.wk-card small{color:var(--muted);font-size:13px}
+.wk-card .price{font-size:15px;white-space:nowrap}
+.wk-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
+.wk-cta{margin:0 0 110px;border-radius:var(--r-l);padding:clamp(28px,5vw,60px);background:var(--blue);color:#ffffff;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.wk-cta h2{font-weight:300;font-size:clamp(22px,2.6vw,32px);letter-spacing:.14em;line-height:1.5}
+.wk-cta p{opacity:.85;margin-top:8px}
+
+/* detail dialog */
+dialog.wk-dlg{margin:auto;border:0;padding:0;border-radius:var(--r-l);width:min(1040px,calc(100vw - 32px));max-height:calc(100vh - 40px);background:var(--cream);color:var(--ink);overflow:auto}
+dialog.wk-dlg::backdrop{background:rgba(40,50,64,.4);backdrop-filter:blur(4px)}
+.dlg-in{display:grid;grid-template-columns:1.1fr 1fr}
+.dlg-gal{padding:16px;display:grid;gap:10px;align-content:start}
+.dlg-main{aspect-ratio:4/5;border-radius:var(--r-m);overflow:hidden;background:var(--greige)}
+.dlg-main img{width:100%;height:100%;object-fit:cover}
+.dlg-thumbs{display:flex;gap:8px}
+.dlg-thumbs button{width:64px;height:64px;border-radius:12px;overflow:hidden;opacity:.55;transition:opacity .25s;border:2px solid transparent}
+.dlg-thumbs button.on{opacity:1;border-color:var(--blue)}
+.dlg-thumbs img{width:100%;height:100%;object-fit:cover}
+.dlg-body{padding:40px 36px 36px 20px;display:flex;flex-direction:column;gap:14px}
+.dlg-body .k{font-size:12px;letter-spacing:.14em;color:var(--blue)}
+.dlg-body h2{font-weight:300;font-size:28px;letter-spacing:.12em;line-height:1.4;color:var(--blue)}
+.dlg-body .sum{color:var(--muted)}
+.dlg-body dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;border-top:1px solid var(--line);padding-top:16px;font-size:15px}
+.dlg-body dt{color:var(--muted)}
+.dlg-body .pr{font-size:22px;letter-spacing:.1em}
+.dlg-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+.dlg-acts .act{display:flex;justify-content:center;align-items:center;gap:8px;padding:15px 16px;border-radius:99px;font-size:15px;transition:background .3s,color .3s}
+.act-buy{background:var(--blue);color:#ffffff;border:1px solid var(--blue)}
+.act-buy:hover{background:#56708a}
+.act-custom{border:1px solid var(--blue);color:var(--blue)}
+.act-custom:hover{background:var(--blue);color:#ffffff}
+.dlg-acts .act.off{background:transparent;border:1px dashed rgba(60,68,82,.25);color:rgba(60,68,82,.38);cursor:not-allowed}
+.act-note{grid-column:1/-1;font-size:13px;color:var(--muted);text-align:center}
+.act-note{font-size:13px;color:var(--muted);text-align:center}
+.dlg-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);font-size:18px;z-index:2}
+
+@media (max-width:900px){
+  .wk-grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+  .wk-card h3{font-size:16px}
+  .wk-bar.below-nav{top:68px}
+  .wk-bar .wrap{flex-direction:column;align-items:flex-start}
+  .dlg-in{grid-template-columns:1fr}
+  .dlg-body{padding:6px 22px 26px}
+  .dlg-body h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="topnav solid" id="topnav">
+  <a class="tn-logo" href="index.html" aria-label="Shiuan Craft 首頁"><img class="lg-light" src="images/brand/mark-light.png" alt=""><img class="lg-dark" src="images/brand/mark-dark.png" alt="">Shiuan Craft</a>
+  <nav class="tn-links" aria-label="主選單">
+    <a href="index.html#custom">客製訂製</a>
+    <a href="works.html" class="on">作品</a>
+    <a href="index.html#knowledge">編織知識</a>
+    <a href="index.html#courses">課程</a>
+    <a href="index.html#faq">FAQ</a>
+  </nav>
+  <a class="tn-cta" href="index.html#contact">客製諮詢</a>
+  <button class="tn-burger" id="tnBurger" aria-label="開啟選單" aria-expanded="false"><span></span><span></span></button>
+  <div class="tn-drop" id="tnDrop">
+    <a href="index.html">首頁<span>00</span></a><a href="index.html#custom">客製訂製<span>01</span></a><a href="works.html">作品<span>02</span></a>
+    <a href="index.html#knowledge">編織知識<span>03</span></a><a href="index.html#courses">課程<span>04</span></a><a href="index.html#faq">FAQ<span>05</span></a>
+    <a class="tn-cta" href="index.html#contact">客製諮詢</a>
+  </div>
+</header>
+
+<section class="wk-hero">
+  <div class="wrap">
+    <p class="eyebrow">編織作品 · Works</p>
+    <h1 class="h-xl">一針一線，<br>慢慢完成的作品。</h1>
+    <div class="wk-intro"><p>每一件都是親手鉤織完成。點開作品可以看更多照片與介紹；喜歡的款式，也可以請我客製類似的。</p><span class="wk-count" id="wkCount"></span></div>
+  </div>
+</section>
+
+<div class="wk-bar" id="wkBar">
+  <div class="wrap">
+    <div class="wk-tabs" id="wkTabs"></div>
+    <div class="wk-flags" id="wkFlags">
+      <button data-flag="custom">可客製</button>
+      <button data-flag="buy">可購買</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="wk-grid" id="wkGrid"></div>
+  <div class="wk-cta">
+    <div><h2>沒看到想要的？</h2><p>從一張照片或一個想法開始，織一件只屬於你的。</p></div>
+    <a href="index.html#contact" class="btn light">客製諮詢<i>→</i></a>
+  </div>
+</main>
+
+<dialog class="wk-dlg" id="wkDlg" aria-labelledby="dlgName">
+  <button class="dlg-close" id="dlgClose" aria-label="關閉">✕</button>
+  <div class="dlg-in">
+    <div class="dlg-gal"><div class="dlg-main"><img id="dlgImg" alt=""></div><div class="dlg-thumbs" id="dlgThumbs"></div></div>
+    <div class="dlg-body">
+      <span class="k" id="dlgCat"></span>
+      <h2 id="dlgName"></h2>
+      <div class="wk-tags" id="dlgTags" style="display:flex;gap:6px"></div>
+      <p class="sum" id="dlgSum"></p>
+      <dl id="dlgDl"></dl>
+      <div class="pr" id="dlgPrice"></div>
+      <div class="dlg-acts" id="dlgActs"></div>
+    </div>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="news"><img src="images/brand/badge-color.png" alt="Shiuan Craft" style="width:130px;margin-bottom:26px"><h3>來織點什麼吧。</h3></div>
+      <div><h4>選單</h4><ul><li><a href="index.html">首頁</a></li><li><a href="index.html#custom">客製訂製</a></li><li><a href="works.html">作品</a></li><li><a href="index.html#knowledge">編織知識</a></li><li><a href="index.html#courses">課程</a></li></ul></div>
+      <div><h4>聯絡</h4><ul><li><a href="mailto:sharon1062001@gmail.com">sharon1062001@gmail.com</a></li><li>Instagram</li><li>Facebook</li><li>LINE 官方帳號</li></ul></div>
+    </div>
+    <div class="giant">Shiuan Craft</div>
+    <div class="bottom"><span>© 2026 Shiuan Craft · Handmade with Warmth</span><span>隱私權政策 · 退換貨說明</span></div>
+  </div>
+</footer>
+
+<script>
+/* ---------- 導覽列：往下捲收起、往上捲出現 ---------- */
+(function(){
+  const nav=document.getElementById('topnav'),bar=document.getElementById('wkBar');let last=scrollY;
+  addEventListener('scroll',()=>{const y=scrollY,dy=y-last;if(Math.abs(dy)<5)return;
+    const hide=dy>0&&y>120&&!nav.classList.contains('open');
+    nav.classList.toggle('hide',hide);bar.classList.toggle('below-nav',!hide);last=y},{passive:true});
+  bar.classList.add('below-nav');
+  const b=document.getElementById('tnBurger');b.onclick=()=>{const o=nav.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+})();
+
+/* ---------- 作品集（資料來源：data/works.json） ---------- */
+const state={cat:'全部',flags:new Set()};let WORKS=[];
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const priceText=w=>w.price?`NT$${Number(w.price).toLocaleString()}`:'';
+const badges=w=>(w.shopUrl?'<span class="badge buy">可購買</span>':'')+(w.custom?'<span class="badge custom">可客製</span>':'');
+
+function render(){
+  const list=WORKS.filter(w=>(state.cat==='全部'||w.category===state.cat)
+    &&(!state.flags.has('custom')||w.custom)&&(!state.flags.has('buy')||w.shopUrl));
+  $('wkCount').textContent=`共 ${list.length} 件作品`;
+  $('wkGrid').innerHTML=list.length?list.map(w=>`
+    <button class="wk-card" data-id="${esc(w.id)}">
+      <div class="ph"><img src="${esc(w.images[0])}" alt="${esc(w.name)}" loading="lazy"><div class="wk-tags">${badges(w)}</div><span class="more">↗</span></div>
+      <div class="info"><div><h3>${esc(w.name)}</h3><small>${esc(w.category)}</small></div><span class="price">${priceText(w)}</span></div>
+    </button>`).join(''):'<p class="wk-empty">這個分類目前還沒有作品，敬請期待。</p>';
+  $('wkGrid').querySelectorAll('.wk-card').forEach(c=>c.onclick=()=>openWork(c.dataset.id));
+}
+
+function openWork(id){
+  const w=WORKS.find(x=>x.id===id);if(!w)return;
+  $('dlgCat').textContent=w.category;$('dlgName').textContent=w.name;$('dlgSum').textContent=w.summary||'';
+  $('dlgTags').innerHTML=badges(w);
+  const show=i=>{$('dlgImg').src=w.images[i];$('dlgImg').alt=w.name;[...$('dlgThumbs').children].forEach((b,j)=>b.classList.toggle('on',j===i))};
+  $('dlgThumbs').innerHTML=w.images.length>1?w.images.map((src,i)=>`<button aria-label="第 ${i+1} 張"><img src="${esc(src)}" alt=""></button>`).join(''):'';
+  [...$('dlgThumbs').children].forEach((b,i)=>b.onclick=()=>show(i));show(0);
+  $('dlgDl').innerHTML=[['線材',w.material],['尺寸',w.size],['分類',w.category]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+  $('dlgPrice').textContent=priceText(w);
+  // 兩個按鈕都會出現；沒有賣貨便連結或不能客製時，按鈕呈現不能按的樣子
+  $('dlgActs').innerHTML=(w.shopUrl
+      ?`<a class="act act-buy" href="${esc(w.shopUrl)}" target="_blank" rel="noopener">購買 ↗</a>`
+      :`<span class="act act-buy off" aria-disabled="true" title="尚未開放購買">購買</span>`)
+    +(w.custom
+      ?`<a class="act act-custom" href="index.html?ref=${encodeURIComponent(w.name)}#contact">去客製 →</a>`
+      :`<span class="act act-custom off" aria-disabled="true" title="此作品不接受客製">去客製</span>`)
+    +`<p class="act-note">${w.shopUrl?'購買會前往 7-11 賣貨便下單頁面。':'目前尚未開放線上購買。'}${w.custom?'':'此作品不接受客製。'}</p>`;
+  history.replaceState(null,'','#'+w.id);
+  $('wkDlg').showModal();
+}
+$('dlgClose').onclick=()=>$('wkDlg').close();
+$('wkDlg').addEventListener('click',e=>{if(e.target===$('wkDlg'))$('wkDlg').close()});
+$('wkDlg').addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search));
+
+fetch('data/works.json').then(r=>r.json()).then(d=>{
+  WORKS=d.works;
+  $('wkTabs').innerHTML=['全部',...d.categories].map(c=>`<button data-cat="${esc(c)}" class="${c==='全部'?'on':''}">${esc(c)}</button>`).join('');
+  $('wkTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat;
+    $('wkTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});
+  $('wkFlags').querySelectorAll('button').forEach(b=>b.onclick=()=>{const f=b.dataset.flag;
+    state.flags.has(f)?state.flags.delete(f):state.flags.add(f);b.classList.toggle('on');render()});
+  render();
+  if(location.hash)openWork(decodeURIComponent(location.hash.slice(1)));
+}).catch(()=>{$('wkGrid').innerHTML='<p class="wk-empty">作品資料載入失敗，請用網頁伺服器開啟（不能直接雙擊檔案）。</p>'});
+</script>
+</body>
+</html>

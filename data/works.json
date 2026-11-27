@@ -1,0 +1,123 @@
+{
+  "_說明": "作品清單。新增作品：複製一段 { ... }，改內容，照片放到 images/works/。shopUrl 填 7-11 賣貨便的商品連結（沒有就留空字串），featured 為 true 會出現在首頁。",
+  "categories": ["包包", "寶寶用品", "配件", "居家小物"],
+  "works": [
+    {
+      "id": "fuji-bottle-bag",
+      "name": "富士山飲料提袋",
+      "category": "配件",
+      "images": ["images/works/fuji-bottle-bag-1.jpg", "images/works/fuji-bottle-bag-2.jpg"],
+      "summary": "藍色杯底配上白色雪頂，把富士山穿在飲料杯上的網狀提袋。",
+      "material": "棉線",
+      "size": "",
+      "price": 380,
+      "custom": true,
+      "shopUrl": "",
+      "featured": true
+    },
+    {
+      "id": "baby-bear-hat",
+      "name": "小熊寶寶帽",
+      "category": "寶寶用品",
+      "images": ["images/works/baby-bear-hat.jpg"],
+      "summary": "有圓圓小耳朵和熊鼻子的寶寶帽，柔軟保暖。",
+      "material": "",
+      "size": "",
+      "price": 980,
+      "custom": true,
+      "shopUrl": "",
+      "featured": true
+    },
+    {
+      "id": "baby-mittens",
+      "name": "寶寶絨毛手套",
+      "category": "寶寶用品",
+      "images": ["images/works/baby-mittens-2.jpg", "images/works/baby-mittens-1.jpg"],
+      "summary": "毛茸茸的寶寶連指手套，給小手滿滿的溫暖。",
+      "material": "絨毛線",
+      "size": "",
+      "price": 980,
+      "custom": true,
+      "shopUrl": "",
+      "featured": true
+    },
+    {
+      "id": "mini-pouch",
+      "name": "手混線小收納包",
+      "category": "配件",
+      "images": ["images/works/mini-pouch-1.jpg", "images/works/mini-pouch-2.jpg"],
+      "summary": "用自己混色的線鉤成的小收納包，放耳機、零錢或小物剛剛好。",
+      "material": "手混線",
+      "size": "",
+      "price": 640,
+      "custom": true,
+      "shopUrl": "",
+      "featured": true
+    },
+    {
+      "id": "raffia-shoulder-bag",
+      "name": "拉菲草肩背包",
+      "category": "包包",
+      "images": ["images/works/raffia-shoulder-bag.jpg"],
+      "summary": "拉菲草鉤織的三角肩背包，搭配皮革背帶。",
+      "material": "拉菲草",
+      "size": "",
+      "price": null,
+      "custom": false,
+      "shopUrl": "",
+      "featured": true
+    },
+    {
+      "id": "storage-cup",
+      "name": "格紋收納筒",
+      "category": "居家小物",
+      "images": ["images/works/storage-cup.jpg"],
+      "summary": "雙色格紋的小收納筒，可以放筆、鉤針或小物。",
+      "material": "棉線",
+      "size": "",
+      "price": null,
+      "custom": false,
+      "shopUrl": "",
+      "featured": true
+    },
+    {
+      "id": "raffia-beach-bag",
+      "name": "拉菲草海灘包",
+      "category": "包包",
+      "images": ["images/works/raffia-beach-bag.jpg"],
+      "summary": "鏤空花樣的拉菲草海灘包，輕巧好搭。",
+      "material": "拉菲草",
+      "size": "",
+      "price": null,
+      "custom": false,
+      "shopUrl": "",
+      "featured": false
+    },
+    {
+      "id": "kit-crossbody-bag",
+      "name": "毛絨側背包",
+      "category": "包包",
+      "images": ["images/works/kit-crossbody-bag.jpg"],
+      "summary": "用韓國材料包鉤織的毛絨側背包，搭配皮革提把與包蓋。",
+      "material": "韓國材料包",
+      "size": "",
+      "price": null,
+      "custom": false,
+      "shopUrl": "",
+      "featured": false
+    },
+    {
+      "id": "kit-backpack",
+      "name": "毛絨後背包",
+      "category": "包包",
+      "images": ["images/works/kit-backpack.jpg"],
+      "summary": "用韓國材料包鉤織的毛絨束口後背包。",
+      "material": "韓國材料包",
+      "size": "",
+      "price": null,
+      "custom": false,
+      "shopUrl": "",
+      "featured": false
+    }
+  ]
+}

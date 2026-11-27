@@ -1,0 +1,44 @@
+{
+  "articles": [
+    {
+      "slug": "us-uk-terms",
+      "title": "美式 vs 英式鉤針術語對照",
+      "category": "看懂圖解",
+      "summary": "照著圖解織，尺寸卻怎麼都不對？很可能是美式、英式術語搞混了。同樣是 DC，美式是長針，英式卻是短針。這篇整理了對照表、換算口訣和判斷技巧。",
+      "read": 5,
+      "date": "2026-11-19",
+      "cover": "images/articles/us-uk-terms/card-01.jpg",
+      "url": "articles/us-uk-terms.html"
+    },
+    {
+      "slug": "abbreviations",
+      "title": "鉤織圖解常見縮寫總整理",
+      "category": "看懂圖解",
+      "summary": "看不懂鉤織圖解裡的縮寫？inc、dec、blo、flo、MR、tch⋯⋯從基本針法、動作、加減針，到圖解裡的 * ( ) [ ] 符號，還有美式英式的用字差異，一次整理給你。",
+      "read": 6,
+      "date": "2026-11-19",
+      "cover": "images/articles/abbreviations/card-01.jpg",
+      "url": "articles/abbreviations.html"
+    },
+    {
+      "slug": "read-charts",
+      "title": "鉤織織圖怎麼看？3 個步驟讀懂符號圖",
+      "category": "看懂圖解",
+      "summary": "看得懂縮寫，卻看不懂織圖？先找起點，再找方向，最後對照符號。這篇也整理了圓形織圖和來回織織圖的讀法，還有加針、減針符號和容易看錯的地方。",
+      "read": 6,
+      "date": "2026-11-19",
+      "cover": "images/articles/read-charts/card-01.jpg",
+      "url": "articles/read-charts.html"
+    },
+    {
+      "slug": "choose-yarn",
+      "title": "鉤針選線指南：材質、手感、顏色一次看懂",
+      "category": "線材與工具",
+      "summary": "每次買線都在猶豫，結果鉤一鉤才發現不對？這篇整理了選線前要先想的事、線材標籤怎麼看，還有常見線材適合做什麼。",
+      "read": 5,
+      "date": "2026-11-20",
+      "cover": "images/articles/choose-yarn/card-01.jpg",
+      "url": "articles/choose-yarn.html"
+    }
+  ]
+}
