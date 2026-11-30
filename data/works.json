@@ -17,6 +17,7 @@
       "summary": "藍色杯底配上白色雪頂，把富士山穿在飲料杯上的網狀提袋。",
       "material": "棉線",
       "size": "",
+      "price": 380,
       "custom": [
         "顏色",
         "尺寸",
@@ -35,6 +36,7 @@
       "summary": "有圓圓小耳朵和熊鼻子的寶寶帽，柔軟保暖。",
       "material": "",
       "size": "",
+      "price": 980,
       "custom": [
         "顏色",
         "尺寸",
@@ -54,6 +56,7 @@
       "summary": "毛茸茸的寶寶連指手套，給小手滿滿的溫暖。",
       "material": "絨毛線",
       "size": "",
+      "price": 980,
       "custom": [
         "顏色",
         "尺寸",
@@ -73,6 +76,7 @@
       "summary": "用自己混色的線鉤成的小收納包，放耳機、零錢或小物剛剛好。",
       "material": "手混線",
       "size": "",
+      "price": 640,
       "custom": [
         "顏色",
         "尺寸",
@@ -91,6 +95,7 @@
       "summary": "拉菲草鉤織的三角肩背包，搭配皮革背帶。",
       "material": "拉菲草",
       "size": "",
+      "price": null,
       "custom": [],
       "shopUrl": "",
       "featured": true
@@ -105,6 +110,7 @@
       "summary": "雙色格紋的小收納筒，可以放筆、鉤針或小物。",
       "material": "棉線",
       "size": "",
+      "price": null,
       "custom": [],
       "shopUrl": "",
       "featured": true
@@ -119,6 +125,7 @@
       "summary": "鏤空花樣的拉菲草海灘包，輕巧好搭。",
       "material": "拉菲草",
       "size": "",
+      "price": null,
       "custom": [],
       "shopUrl": "",
       "featured": false
@@ -133,6 +140,7 @@
       "summary": "用韓國材料包鉤織的毛絨側背包，搭配皮革提把與包蓋。",
       "material": "韓國材料包",
       "size": "",
+      "price": null,
       "custom": [],
       "shopUrl": "",
       "featured": false
@@ -147,6 +155,7 @@
       "summary": "用韓國材料包鉤織的毛絨束口後背包。",
       "material": "韓國材料包",
       "size": "",
+      "price": null,
       "custom": [],
       "shopUrl": "",
       "featured": false

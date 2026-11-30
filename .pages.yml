@@ -74,6 +74,12 @@ content:
             label: 尺寸
             description: 例如：寬 20 × 高 15 cm。可以不填。
             type: string
+          - name: price
+            label: 價格（NT$，目前網站不顯示）
+            description: 只填數字，例如 980。網站暫時隱藏價格，要開放顯示時請找工程師。
+            type: number
+            options:
+              min: 0
           - name: custom
             label: 可客製的項目
             description: 勾選這件作品可以改的地方。都不勾＝不接受客製。

@@ -39,6 +39,7 @@
 .wk-card .info{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
 .wk-card h3{font-weight:400;font-size:16px;letter-spacing:.08em}
 .wk-card small{color:var(--muted);font-size:13px}
+.wk-card .price{font-size:15px;white-space:nowrap}
 .wk-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
 .wk-cta{margin:0 0 110px;border-radius:var(--r-l);padding:clamp(28px,5vw,60px);background:var(--blue);color:#ffffff;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .wk-cta h2{font-weight:300;font-size:clamp(22px,2.6vw,32px);letter-spacing:.14em;line-height:1.5}
@@ -65,6 +66,7 @@ dialog.wk-dlg::backdrop{background:rgba(40,50,64,.4);backdrop-filter:blur(4px)}
 .dlg-body .dlg-opts dt{color:var(--muted);margin-right:6px}
 .dlg-body .dlg-opts dd{margin:0;padding:5px 13px;border-radius:99px;border:1px solid var(--blue);color:var(--blue);font-size:13px;letter-spacing:.06em}
 .dlg-body .dlg-opts[hidden]{display:none}
+.dlg-body .pr{font-size:22px;letter-spacing:.1em}
 .dlg-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
 .dlg-acts .act{display:flex;justify-content:center;align-items:center;gap:8px;padding:15px 16px;border-radius:99px;font-size:15px;transition:background .3s,color .3s}
 .act-buy{background:var(--blue);color:#ffffff;border:1px solid var(--blue)}
@@ -144,6 +146,7 @@ dialog.wk-dlg::backdrop{background:rgba(40,50,64,.4);backdrop-filter:blur(4px)}
       <p class="sum" id="dlgSum"></p>
       <dl id="dlgDl"></dl>
       <dl class="dlg-opts" id="dlgOpts" hidden></dl>
+      <div class="pr" id="dlgPrice" hidden></div>
       <div class="dlg-acts" id="dlgActs"></div>
     </div>
   </div>
@@ -176,6 +179,9 @@ dialog.wk-dlg::backdrop{background:rgba(40,50,64,.4);backdrop-filter:blur(4px)}
 const state={cat:'全部',flags:new Set()};let WORKS=[];
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// 價格：資料裡有填，但目前先不顯示。要顯示時把 false 改成 true
+const SHOW_PRICE=false;
+const priceText=w=>SHOW_PRICE&&w.price?`NT$${Number(w.price).toLocaleString()}`:'';
 // custom 是可客製的項目清單，例如 ["顏色","尺寸"]；空的代表不接受客製
 const opts=w=>Array.isArray(w.custom)?w.custom.filter(Boolean):(w.custom?['顏色','尺寸','線材']:[]);
 const badges=w=>(w.shopUrl?'<span class="badge buy">可購買</span>':'')+(opts(w).length?'<span class="badge custom">可客製</span>':'');
@@ -187,7 +193,7 @@ function render(){
   $('wkGrid').innerHTML=list.length?list.map(w=>`
     <button class="wk-card" data-id="${esc(w.id)}">
       <div class="ph"><img src="${esc(w.images[0])}" alt="${esc(w.name)}" loading="lazy"><div class="wk-tags">${badges(w)}</div><span class="more">↗</span></div>
-      <div class="info"><div><h3>${esc(w.name)}</h3><small>${esc(w.category)}</small></div></div>
+      <div class="info"><div><h3>${esc(w.name)}</h3><small>${esc(w.category)}</small></div>${priceText(w)?`<span class="price">${priceText(w)}</span>`:''}</div>
     </button>`).join(''):'<p class="wk-empty">這個分類目前還沒有作品，敬請期待。</p>';
   $('wkGrid').querySelectorAll('.wk-card').forEach(c=>c.onclick=()=>openWork(c.dataset.id));
 }
@@ -200,6 +206,7 @@ function openWork(id){
   $('dlgThumbs').innerHTML=w.images.length>1?w.images.map((src,i)=>`<button aria-label="第 ${i+1} 張"><img src="${esc(src)}" alt=""></button>`).join(''):'';
   [...$('dlgThumbs').children].forEach((b,i)=>b.onclick=()=>show(i));show(0);
   $('dlgDl').innerHTML=[['線材',w.material],['尺寸',w.size],['分類',w.category]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
+  $('dlgPrice').textContent=priceText(w);$('dlgPrice').hidden=!priceText(w);
   const o=opts(w);
   $('dlgOpts').hidden=!o.length;
   $('dlgOpts').innerHTML=o.length?'<dt>可客製</dt>'+o.map(x=>`<dd>可改${esc(x)}</dd>`).join(''):'';
