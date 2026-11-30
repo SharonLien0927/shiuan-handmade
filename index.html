@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=72">
+<link rel="stylesheet" href="css/site.css?v=73">
 </head>
 <body>
 
@@ -268,7 +268,8 @@
       </fieldset>
       <label class="fld fld-date"><span>希望完成日期</span><input type="date" name="date"></label>
       <label class="fld"><span>想告訴我的事</span><textarea name="msg" rows="4" placeholder="顏色、尺寸、用途，或參考照片的連結…"></textarea></label>
-      <div class="ct-send"><button type="submit">送出訊息 →</button><p class="note" id="formNote">按下送出後，會用你的信箱 App 打開一封寫好的信。</p></div>
+      <input type="checkbox" name="botcheck" class="ct-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="ct-send"><button type="submit">送出訊息 →</button><p class="note" id="formNote" role="status" aria-live="polite">送出後會直接寄到我的信箱，我會用你留的 Email 回覆。</p></div>
     </form>
   </div>
 </section>
@@ -405,13 +406,32 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});update();
 })();
 
-/* ---------- 客製表單：組成一封信，用訪客的信箱 App 寄出 ---------- */
-const CONTACT_EMAIL='sharon1062001@gmail.com'; // 改成要收信的信箱
-document.getElementById('customForm').addEventListener('submit',e=>{
-  e.preventDefault();const f=new FormData(e.target);
-  const body=`你好，我是 ${f.get('name')}（${f.get('email')}）。\n我想訂做：${f.get('type')}\n預算：${f.get('budget')}\n希望完成日期：${f.get('date')||'未定'}\n\n${f.get('msg')||''}`;
-  location.href=`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('客製訂製諮詢｜'+f.get('type'))}&body=${encodeURIComponent(body)}`;
-  formNote.textContent='已開啟你的信箱，確認內容後按寄出就完成囉！';
+/* ---------- 客製表單：透過 Web3Forms 直接寄到信箱 ----------
+   金鑰只決定信寄到哪個信箱，本來就設計成可以放在公開網頁上。
+   寄送失敗時，改用訪客的信箱 App 打開一封寫好的信當備案。 */
+const WEB3FORMS_KEY='06abfc31-743e-4975-b4b7-16b8a03e0c5c';
+const CONTACT_EMAIL='sharon1062001@gmail.com';
+document.getElementById('customForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.target,f=new FormData(form),btn=form.querySelector('button[type=submit]');
+  if(f.get('botcheck'))return;                                   // 機器人才會勾的隱藏欄位
+  const subject=`【Shiuan Craft】客製訂製諮詢｜${f.get('type')}`;
+  const data={access_key:WEB3FORMS_KEY,subject,from_name:'Shiuan Craft 官網',replyto:f.get('email'),
+    '姓名':f.get('name'),'Email':f.get('email'),'想訂做':f.get('type'),'預算':f.get('budget'),
+    '希望完成日期':f.get('date')||'未定','想告訴我的事':f.get('msg')||'（未填寫）'};
+  btn.disabled=true;btn.textContent='送出中…';formNote.textContent='';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+    const j=await r.json();
+    if(!r.ok||!j.success)throw new Error(j.message||r.status);
+    form.reset();btn.textContent='已送出 ✓';
+    formNote.textContent=`謝謝你，${data['姓名']}！訊息已經收到，我會在兩個工作天內回信到 ${data.Email}。`;
+    setTimeout(()=>{btn.disabled=false;btn.textContent='送出訊息 →'},4000);
+  }catch(err){
+    btn.disabled=false;btn.textContent='送出訊息 →';
+    const body=`你好，我是 ${data['姓名']}（${data.Email}）。\n我想訂做：${data['想訂做']}\n預算：${data['預算']}\n希望完成日期：${data['希望完成日期']}\n\n${f.get('msg')||''}`;
+    formNote.innerHTML=`抱歉，訊息沒有送出成功。可以<a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">改用 Email 寄給我 →</a>`;
+  }
 });
 
 /* ---------- 首頁精選作品格子（資料來源：data/works.json，featured 為 true 的作品） ---------- */

@@ -651,6 +651,9 @@ body>section>.wrap,body>footer>.wrap,.panels>.panel{position:relative;z-index:1}
 .ct-send button{color:var(--white);background:var(--blue);border:0;border-radius:99px;padding:14px 30px;transition:background .3s}
 .ct-send button:hover{background:var(--blue-d)}
 .ct-send .note{color:var(--muted)}
+.ct-send .note a{color:var(--blue);border-bottom:1px solid currentColor}
+.ct-send button:disabled{opacity:.6;cursor:default}
+.ct-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 /* 頁尾：自己的深色弧形頂，和上面的聯絡區分開 */
 .ft{margin-top:clamp(30px,4vw,60px);border-radius:50% 50% 0 0/clamp(30px,5vw,80px) clamp(30px,5vw,80px) 0 0;padding:clamp(40px,5vw,70px) 0 34px}
 .ft-top{border-top:0}
