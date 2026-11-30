@@ -437,8 +437,8 @@ document.getElementById('customForm').addEventListener('submit',async e=>{
 /* ---------- 首頁精選作品格子（資料來源：data/works.json，featured 為 true 的作品） ---------- */
 fetch('data/works.json').then(r=>r.json()).then(d=>{
   const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  document.getElementById('wkGrid').innerHTML=d.works.filter(w=>w.featured).slice(0,6).map((w,i)=>`
-    <a class="wk rv${i%3?' d'+(i%3):''}" href="works.html#${w.id}"><div class="ph"><img class="cover" src="${w.images[0]}" alt="${esc(w.name)}" loading="lazy"></div>
+  document.getElementById('wkGrid').innerHTML=d.works.filter(w=>w&&w.featured&&w.images&&w.images[0]).slice(0,6).map((w,i)=>`
+    <a class="wk rv${i%3?' d'+(i%3):''}" href="works.html#${encodeURIComponent(w.id||w.name)}"><div class="ph"><img class="cover" src="${esc(w.images[0])}" alt="${esc(w.name)}" loading="lazy"></div>
       <p><b>${esc(w.name)}</b><small>${esc(w.category)}</small></p></a>`).join('');
   document.querySelectorAll('#wkGrid .rv').forEach(el=>io.observe(el));
 }).catch(()=>{});
@@ -451,10 +451,10 @@ fetch('data/articles.json').then(r=>r.json()).then(d=>{
 
 /* ---------- 從作品頁點「我想客製類似的」時，自動帶入作品名稱 ---------- */
 (function(){
-  const ref=new URLSearchParams(location.search).get('ref');
+  const q=new URLSearchParams(location.search),ref=q.get('ref'),opts=q.get('opts');
   if(!ref)return;
   const t=document.querySelector('#customForm textarea[name=msg]');
-  if(t)t.value=`我想客製類似「${ref}」的作品：`;
+  if(t)t.value=`我想客製類似「${ref}」的作品${opts?`（可改：${opts}）`:''}：`;
   if(location.hash==='#custom'||location.hash==='#contact'){const go=()=>document.getElementById('contact').scrollIntoView();setTimeout(go,300);addEventListener('load',()=>setTimeout(go,200))}
 })();
 </script>

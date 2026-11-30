@@ -130,11 +130,27 @@ def load():
     for f in sorted(SRC.glob('*.md')):
         raw = f.read_text(encoding='utf-8')
         _, fm, body = raw.split('---', 2)
-        a = yaml.safe_load(fm); a['body'] = body; a['date'] = str(a['date'])
-        a['cards'] = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / a['cards']).glob('card-*.jpg'))
-        a['cover'] = a.get('cover') or a['cards'][0]
+        a = yaml.safe_load(fm) or {}; a['body'] = body
+        if a.get('draft'): continue                                   # 草稿不發布
+        a['date'] = str(a.get('date') or '')
+        a['slug'] = a.get('slug') or re.sub(r'^(\d{4}-\d{2}-\d{2}-|\d+-)', '', f.stem)    # 編輯後台新增的文章沒填 slug 時，用檔名
+        a['category'] = a.get('category') or ''
+        a['summary'] = a.get('summary') or ''
+        # cards 可以是圖卡資料夾（裡面的 card-*.jpg），也可以是一張張上傳的圖片清單
+        c = a.get('cards')
+        if isinstance(c, list): a['cards'] = [p.lstrip('/') for p in c if p]
+        elif c: a['cards'] = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / c).glob('card-*.jpg'))
+        else: a['cards'] = []
+        a['read'] = a.get('read') or max(1, round(len(re.sub(r'\s', '', body)) / 400))   # 沒填閱讀時間就用字數估算
+        a['cover'] = (a.get('cover') or (a['cards'][0] if a['cards'] else '')).lstrip('/')
         arts.append(a)
-    return sorted(arts, key=lambda a: a['order'])
+    # 先照 order，沒填 order 的排在後面，再照日期
+    return sorted(arts, key=lambda a: (a.get('order') if isinstance(a.get('order'), (int, float)) else 9999, a['date']))
+
+CARDS = '''<section class="ar-cards">
+  <h2>原 IG 圖卡</h2><p>這篇文章整理自 Instagram 的圖卡，點圖片可以看大圖，也可以存起來對照。</p>
+  <div class="ar-strip">{cards}</div>
+</section>'''
 
 def build():
     arts = load(); OUT.mkdir(exist_ok=True)
@@ -152,16 +168,13 @@ def build():
       <h1 class="h-xl">{html.escape(a['title'])}</h1>
       <p class="ar-lead">{inline(a['summary'])}</p>
     </div>
-    <div class="ar-cover"><img src="{p}{a['cover']}" alt="{html.escape(a['title'])}"></div>
+    {f'<div class="ar-cover"><img src="{p}{a["cover"]}" alt="{html.escape(a["title"])}"></div>' if a['cover'] else ''}
   </div>
 </section>
 <article class="ar-body">
 {md(a['body'])}
 </article>
-<section class="ar-cards">
-  <h2>原 IG 圖卡</h2><p>這篇文章整理自 Instagram 的圖卡，點圖片可以看大圖，也可以存起來對照。</p>
-  <div class="ar-strip">{cards}</div>
-</section>
+{CARDS.format(cards=cards) if cards else ''}
 <div class="ar-foot">
   {nav}
   <div class="ar-ig"><div><h3>想看更多小知識？</h3><p>新的圖卡會先發在 Instagram，歡迎追蹤、留言告訴我想看的主題。</p></div><a class="btn light" href="{IG_URL}">追蹤 Instagram<i>↗</i></a></div>

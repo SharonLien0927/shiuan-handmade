@@ -1,0 +1,164 @@
+# Pages CMS 編輯後台設定（https://app.pagescms.org）
+# 決定後台有哪些可以編輯的內容、每個欄位長什麼樣子、上傳的照片放在哪個資料夾。
+
+media:
+  - name: works
+    label: 作品照片
+    input: images/works
+    output: images/works
+    categories: [image]
+    rename: safe
+  - name: articles
+    label: 文章圖片
+    input: images/articles
+    output: images/articles
+    categories: [image]
+    rename: safe
+
+content:
+  # ---------- 作品（data/works.json） ----------
+  - name: works
+    label: 作品
+    type: file
+    path: data/works.json
+    format: json
+    fields:
+      - name: categories
+        label: 作品分類
+        description: 作品頁上方的分類按鈕。要新增分類請找工程師，因為下面每件作品的分類選單也要一起加。
+        type: string
+        list: true
+        readonly: true
+      - name: works
+        label: 作品清單
+        description: 拖曳可以調整順序，作品頁會照這個順序排列。
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name}'
+        fields:
+          - name: name
+            label: 作品名稱
+            type: string
+            required: true
+          - name: id
+            label: 網址代號（選填）
+            description: 只能用小寫英文、數字和 -，例如 baby-bear-hat。可以不填，不填就用作品名稱。
+            type: string
+            pattern:
+              regex: '^[a-z0-9-]*$'
+              message: 只能用小寫英文、數字和 -
+          - name: category
+            label: 分類
+            type: select
+            required: true
+            options:
+              values: [包包, 寶寶用品, 配件, 居家小物]
+          - name: images
+            label: 照片
+            description: 第一張是封面。可以放好幾張，拖曳調整順序。
+            type: image
+            required: true
+            options:
+              media: works
+              multiple: true
+          - name: summary
+            label: 介紹
+            type: text
+          - name: material
+            label: 線材
+            description: 例如：棉線、牛奶棉。可以不填。
+            type: string
+          - name: size
+            label: 尺寸
+            description: 例如：寬 20 × 高 15 cm。可以不填。
+            type: string
+          - name: custom
+            label: 可客製的項目
+            description: 勾選這件作品可以改的地方。都不勾＝不接受客製。
+            type: select
+            options:
+              values: [顏色, 尺寸, 線材]
+              multiple: true
+          - name: shopUrl
+            label: 7-11 賣貨便連結
+            description: 有連結時，作品會出現「購買」按鈕。沒有就留空。
+            type: string
+          - name: featured
+            label: 放在首頁精選
+            description: 首頁最多顯示 6 件，依上面清單的順序。
+            type: boolean
+
+  # ---------- 編織知識文章（content/articles/*.md） ----------
+  - name: articles
+    label: 編織知識文章
+    type: collection
+    path: content/articles
+    view:
+      fields: [title, category, date, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 標題
+        type: string
+        required: true
+      - name: slug
+        label: 網址代號
+        description: 文章網址的最後一段，只能用小寫英文、數字和 -，例如 choose-yarn。發布後最好不要再改。
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9-]+$'
+          message: 只能用小寫英文、數字和 -
+      - name: category
+        label: 分類
+        type: select
+        required: true
+        options:
+          values: [看懂圖解, 線材與工具, 編織技巧, 作品故事]
+      - name: date
+        label: 日期
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: summary
+        label: 摘要
+        description: 顯示在文章列表和文章最上面，兩三句話就好。
+        type: text
+        required: true
+      - name: cover
+        label: 封面圖（選填）
+        description: 不放的話，會用第一張圖卡當封面。
+        type: image
+        options:
+          media: articles
+      - name: cards
+        label: IG 圖卡（選填）
+        description: 文章最下面的「原 IG 圖卡」。可以放好幾張，拖曳調整順序。
+        type: image
+        options:
+          media: articles
+          multiple: true
+      - name: read
+        label: 閱讀時間（分鐘，選填）
+        description: 不填會依字數自動估算。
+        type: number
+        options:
+          min: 1
+      - name: order
+        label: 排序（選填）
+        description: 數字小的排前面。新文章可以不填，會依日期排在最後。
+        type: number
+      - name: draft
+        label: 草稿（先不發布）
+        type: boolean
+      - name: body
+        label: 內文
+        description: "Markdown 格式：## 小標、### 小小標、- 清單、1. 編號清單、**粗體**、> 提示框、| 表格 |。段落之間空一行。"
+        type: text

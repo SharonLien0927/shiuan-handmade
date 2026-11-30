@@ -6,7 +6,15 @@ date: 2026-11-19
 order: 2
 read: 6
 summary: 看不懂鉤織圖解裡的縮寫？inc、dec、blo、flo、MR、tch⋯⋯從基本針法、動作、加減針，到圖解裡的 * ( ) [ ] 符號，還有美式英式的用字差異，一次整理給你。
-cards: images/articles/abbreviations
+cards:
+  - images/articles/abbreviations/card-01.jpg
+  - images/articles/abbreviations/card-02.jpg
+  - images/articles/abbreviations/card-03.jpg
+  - images/articles/abbreviations/card-04.jpg
+  - images/articles/abbreviations/card-05.jpg
+  - images/articles/abbreviations/card-06.jpg
+  - images/articles/abbreviations/card-07.jpg
+  - images/articles/abbreviations/card-08.jpg
 ---
 
 看不懂鉤織圖解裡的縮寫？inc、dec、blo、flo、MR、tch⋯⋯這篇一次整理給你。從基本針法、動作、加減針，到圖解裡的 * ( ) [ ] 符號，還有美式英式的用字差異。先存起來，下次看圖解就能直接對照。

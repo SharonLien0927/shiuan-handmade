@@ -1,0 +1,41 @@
+# 每次有更新（包含在 Pages CMS 存檔）就自動：
+# 1. 把 content/articles 裡的文章轉成網頁（tools/build_articles.py）
+# 2. 發布到 GitHub Pages
+# 使用前要到 GitHub 專案 Settings → Pages → Source 選「GitHub Actions」。
+name: 發布網站
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 產生文章網頁
+        run: |
+          pip install pyyaml
+          python tools/build_articles.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4

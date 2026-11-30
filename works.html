@@ -39,7 +39,6 @@
 .wk-card .info{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
 .wk-card h3{font-weight:400;font-size:16px;letter-spacing:.08em}
 .wk-card small{color:var(--muted);font-size:13px}
-.wk-card .price{font-size:15px;white-space:nowrap}
 .wk-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
 .wk-cta{margin:0 0 110px;border-radius:var(--r-l);padding:clamp(28px,5vw,60px);background:var(--blue);color:#ffffff;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .wk-cta h2{font-weight:300;font-size:clamp(22px,2.6vw,32px);letter-spacing:.14em;line-height:1.5}
@@ -62,7 +61,10 @@ dialog.wk-dlg::backdrop{background:rgba(40,50,64,.4);backdrop-filter:blur(4px)}
 .dlg-body .sum{color:var(--muted)}
 .dlg-body dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;border-top:1px solid var(--line);padding-top:16px;font-size:15px}
 .dlg-body dt{color:var(--muted)}
-.dlg-body .pr{font-size:22px;letter-spacing:.1em}
+.dlg-body .dlg-opts{display:flex;grid-template-columns:none;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:16px;margin:0;font-size:14px}
+.dlg-body .dlg-opts dt{color:var(--muted);margin-right:6px}
+.dlg-body .dlg-opts dd{margin:0;padding:5px 13px;border-radius:99px;border:1px solid var(--blue);color:var(--blue);font-size:13px;letter-spacing:.06em}
+.dlg-body .dlg-opts[hidden]{display:none}
 .dlg-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
 .dlg-acts .act{display:flex;justify-content:center;align-items:center;gap:8px;padding:15px 16px;border-radius:99px;font-size:15px;transition:background .3s,color .3s}
 .act-buy{background:var(--blue);color:#ffffff;border:1px solid var(--blue)}
@@ -141,7 +143,7 @@ dialog.wk-dlg::backdrop{background:rgba(40,50,64,.4);backdrop-filter:blur(4px)}
       <div class="wk-tags" id="dlgTags" style="display:flex;gap:6px"></div>
       <p class="sum" id="dlgSum"></p>
       <dl id="dlgDl"></dl>
-      <div class="pr" id="dlgPrice"></div>
+      <dl class="dlg-opts" id="dlgOpts" hidden></dl>
       <div class="dlg-acts" id="dlgActs"></div>
     </div>
   </div>
@@ -174,17 +176,18 @@ dialog.wk-dlg::backdrop{background:rgba(40,50,64,.4);backdrop-filter:blur(4px)}
 const state={cat:'全部',flags:new Set()};let WORKS=[];
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const priceText=w=>w.price?`NT$${Number(w.price).toLocaleString()}`:'';
-const badges=w=>(w.shopUrl?'<span class="badge buy">可購買</span>':'')+(w.custom?'<span class="badge custom">可客製</span>':'');
+// custom 是可客製的項目清單，例如 ["顏色","尺寸"]；空的代表不接受客製
+const opts=w=>Array.isArray(w.custom)?w.custom.filter(Boolean):(w.custom?['顏色','尺寸','線材']:[]);
+const badges=w=>(w.shopUrl?'<span class="badge buy">可購買</span>':'')+(opts(w).length?'<span class="badge custom">可客製</span>':'');
 
 function render(){
   const list=WORKS.filter(w=>(state.cat==='全部'||w.category===state.cat)
-    &&(!state.flags.has('custom')||w.custom)&&(!state.flags.has('buy')||w.shopUrl));
+    &&(!state.flags.has('custom')||opts(w).length)&&(!state.flags.has('buy')||w.shopUrl));
   $('wkCount').textContent=`共 ${list.length} 件作品`;
   $('wkGrid').innerHTML=list.length?list.map(w=>`
     <button class="wk-card" data-id="${esc(w.id)}">
       <div class="ph"><img src="${esc(w.images[0])}" alt="${esc(w.name)}" loading="lazy"><div class="wk-tags">${badges(w)}</div><span class="more">↗</span></div>
-      <div class="info"><div><h3>${esc(w.name)}</h3><small>${esc(w.category)}</small></div><span class="price">${priceText(w)}</span></div>
+      <div class="info"><div><h3>${esc(w.name)}</h3><small>${esc(w.category)}</small></div></div>
     </button>`).join(''):'<p class="wk-empty">這個分類目前還沒有作品，敬請期待。</p>';
   $('wkGrid').querySelectorAll('.wk-card').forEach(c=>c.onclick=()=>openWork(c.dataset.id));
 }
@@ -197,15 +200,17 @@ function openWork(id){
   $('dlgThumbs').innerHTML=w.images.length>1?w.images.map((src,i)=>`<button aria-label="第 ${i+1} 張"><img src="${esc(src)}" alt=""></button>`).join(''):'';
   [...$('dlgThumbs').children].forEach((b,i)=>b.onclick=()=>show(i));show(0);
   $('dlgDl').innerHTML=[['線材',w.material],['尺寸',w.size],['分類',w.category]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('');
-  $('dlgPrice').textContent=priceText(w);
+  const o=opts(w);
+  $('dlgOpts').hidden=!o.length;
+  $('dlgOpts').innerHTML=o.length?'<dt>可客製</dt>'+o.map(x=>`<dd>可改${esc(x)}</dd>`).join(''):'';
   // 兩個按鈕都會出現；沒有賣貨便連結或不能客製時，按鈕呈現不能按的樣子
   $('dlgActs').innerHTML=(w.shopUrl
       ?`<a class="act act-buy" href="${esc(w.shopUrl)}" target="_blank" rel="noopener">購買 ↗</a>`
       :`<span class="act act-buy off" aria-disabled="true" title="尚未開放購買">購買</span>`)
-    +(w.custom
-      ?`<a class="act act-custom" href="index.html?ref=${encodeURIComponent(w.name)}#contact">去客製 →</a>`
+    +(o.length
+      ?`<a class="act act-custom" href="index.html?ref=${encodeURIComponent(w.name)}&opts=${encodeURIComponent(o.join('、'))}#contact">去客製 →</a>`
       :`<span class="act act-custom off" aria-disabled="true" title="此作品不接受客製">去客製</span>`)
-    +`<p class="act-note">${w.shopUrl?'購買會前往 7-11 賣貨便下單頁面。':'目前尚未開放線上購買。'}${w.custom?'':'此作品不接受客製。'}</p>`;
+    +`<p class="act-note">${w.shopUrl?'購買會前往 7-11 賣貨便下單頁面。':'目前尚未開放線上購買。'}${o.length?'':'此作品不接受客製。'}</p>`;
   history.replaceState(null,'','#'+w.id);
   $('wkDlg').showModal();
 }
@@ -214,7 +219,8 @@ $('wkDlg').addEventListener('click',e=>{if(e.target===$('wkDlg'))$('wkDlg').clos
 $('wkDlg').addEventListener('close',()=>history.replaceState(null,'',location.pathname+location.search));
 
 fetch('data/works.json').then(r=>r.json()).then(d=>{
-  WORKS=d.works;
+  // 用編輯後台新增、沒填 id 的作品，用名稱當網址代號
+  WORKS=(d.works||[]).filter(w=>w&&w.name).map(w=>({...w,id:w.id||w.name,images:(w.images||[]).filter(Boolean)}));
   $('wkTabs').innerHTML=['全部',...d.categories].map(c=>`<button data-cat="${esc(c)}" class="${c==='全部'?'on':''}">${esc(c)}</button>`).join('');
   $('wkTabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat;
     $('wkTabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));render()});

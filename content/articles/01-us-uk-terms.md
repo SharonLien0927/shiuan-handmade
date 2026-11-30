@@ -6,7 +6,15 @@ date: 2026-11-19
 order: 1
 read: 5
 summary: 照著圖解織，尺寸卻怎麼都不對？很可能是美式、英式術語搞混了。同樣是 DC，美式是長針，英式卻是短針。這篇整理了對照表、換算口訣和判斷技巧。
-cards: images/articles/us-uk-terms
+cards:
+  - images/articles/us-uk-terms/card-01.jpg
+  - images/articles/us-uk-terms/card-02.jpg
+  - images/articles/us-uk-terms/card-03.jpg
+  - images/articles/us-uk-terms/card-04.jpg
+  - images/articles/us-uk-terms/card-05.jpg
+  - images/articles/us-uk-terms/card-06.jpg
+  - images/articles/us-uk-terms/card-07.jpg
+  - images/articles/us-uk-terms/card-08.jpg
 ---
 
 你有沒有遇過，照著圖解一針一針織，結果尺寸怎麼都不對？很可能是美式、英式術語搞混了。同一個縮寫，在兩套系統裡可能是完全不同的針法。這篇把對照表、換算口訣和判斷技巧整理在一起，先存起來，下次看圖解就不會踩雷。

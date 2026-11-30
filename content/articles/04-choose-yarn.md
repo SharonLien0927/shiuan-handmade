@@ -6,7 +6,15 @@ date: 2026-11-20
 order: 4
 read: 5
 summary: 每次買線都在猶豫，結果鉤一鉤才發現不對？這篇整理了選線前要先想的事、線材標籤怎麼看，還有常見線材適合做什麼。
-cards: images/articles/choose-yarn
+cards:
+  - images/articles/choose-yarn/card-01.jpg
+  - images/articles/choose-yarn/card-02.jpg
+  - images/articles/choose-yarn/card-03.jpg
+  - images/articles/choose-yarn/card-04.jpg
+  - images/articles/choose-yarn/card-05.jpg
+  - images/articles/choose-yarn/card-06.jpg
+  - images/articles/choose-yarn/card-07.jpg
+  - images/articles/choose-yarn/card-08.jpg
 ---
 
 每次買線都在猶豫，結果鉤一鉤才發現不對？選線不踩雷，其實只要先想清楚幾件事。這篇整理了選錯線會遇到的問題、買線前要問自己的 3 件事、線材標籤怎麼看，以及常見線材各自適合做什麼。

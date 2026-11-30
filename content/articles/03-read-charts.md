@@ -6,7 +6,16 @@ date: 2026-11-19
 order: 3
 read: 6
 summary: 看得懂縮寫，卻看不懂織圖？先找起點，再找方向，最後對照符號。這篇也整理了圓形織圖和來回織織圖的讀法，還有加針、減針符號和容易看錯的地方。
-cards: images/articles/read-charts
+cards:
+  - images/articles/read-charts/card-01.jpg
+  - images/articles/read-charts/card-02.jpg
+  - images/articles/read-charts/card-03.jpg
+  - images/articles/read-charts/card-04.jpg
+  - images/articles/read-charts/card-05.jpg
+  - images/articles/read-charts/card-06.jpg
+  - images/articles/read-charts/card-07.jpg
+  - images/articles/read-charts/card-08.jpg
+  - images/articles/read-charts/card-09.jpg
 ---
 
 看得懂縮寫，卻看不懂織圖？這篇用 3 個步驟，帶你讀懂鉤織符號圖：先找起點，再找方向，最後對照符號。也整理了圓形織圖和來回織織圖的讀法，還有加針、減針符號和容易看錯的地方。
