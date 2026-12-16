@@ -17,7 +17,7 @@ import html, json, re, pathlib, yaml
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / 'content' / 'articles'
 OUT = ROOT / 'articles'
-IG_URL = '#'  # 之後換成 Instagram 帳號網址
+IG_URL = 'https://www.instagram.com/shiuan20241117/'
 
 def inline(t):
     t = html.escape(t, quote=False)
@@ -107,7 +107,7 @@ FOOT = '''<footer>
     <div class="top">
       <div class="news"><img src="{p}images/brand/badge-color.png" alt="Shiuan Craft" style="width:130px;margin-bottom:26px"><h3>來織點什麼吧。</h3></div>
       <div><h4>選單</h4><ul><li><a href="{p}index.html">首頁</a></li><li><a href="{p}index.html#custom">客製訂製</a></li><li><a href="{p}works.html">作品</a></li><li><a href="{p}articles.html">編織知識</a></li><li><a href="{p}index.html#courses">課程</a></li></ul></div>
-      <div><h4>聯絡</h4><ul><li><a href="mailto:sharon1062001@gmail.com">sharon1062001@gmail.com</a></li><li>Instagram</li><li>Facebook</li><li>LINE 官方帳號</li></ul></div>
+      <div><h4>聯絡</h4><ul><li><a href="mailto:sharon1062001@gmail.com">sharon1062001@gmail.com</a></li><li><a href="https://www.instagram.com/shiuan20241117/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.threads.com/@shiuan20241117" target="_blank" rel="noopener">Threads ↗</a></li></ul></div>
     </div>
     <div class="giant">Shiuan Craft</div>
     <div class="bottom"><span>© 2026 Shiuan Craft · Handmade with Warmth</span><span>隱私權政策 · 退換貨說明</span></div>

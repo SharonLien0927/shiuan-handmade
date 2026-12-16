@@ -657,3 +657,19 @@ body>section>.wrap,body>footer>.wrap,.panels>.panel{position:relative;z-index:1}
 /* 頁尾：自己的深色弧形頂，和上面的聯絡區分開 */
 .ft{margin-top:clamp(30px,4vw,60px);border-radius:50% 50% 0 0/clamp(30px,5vw,80px) clamp(30px,5vw,80px) 0 0;padding:clamp(40px,5vw,70px) 0 34px}
 .ft-top{border-top:0}
+
+/* 社群連結（頁尾） */
+.ft-social{display:flex;gap:10px 24px;font-size:13px;letter-spacing:.12em}
+.ft-social a{color:var(--hydra)}.ft-social a:hover{color:#fff}
+
+/* 課程：開課通知登記（只要填 Email） */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cs-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px auto 0;max-width:460px}
+.cs-form input[type=email]{flex:1 1 220px;min-width:0;padding:13px 20px;border:1px solid var(--line);border-radius:99px;background:var(--white);font:inherit;font-size:15px;color:var(--ink)}
+.cs-form input[type=email]:focus{outline:0;border-color:var(--blue)}
+.cs-form button{padding:13px 26px;border:0;border-radius:99px;background:var(--blue);color:var(--white);font:inherit;font-size:14px;letter-spacing:.1em;cursor:pointer;transition:background .3s}
+.cs-form button:hover{background:var(--blue-d)}
+.cs-form button:disabled{opacity:.6;cursor:default}
+.cs-note{margin:12px 0 0;font-size:12px;color:var(--muted);text-align:center}
+.cs-note a{color:var(--blue);border-bottom:1px solid currentColor}
+@media (max-width:520px){.cs-form button{flex:1 1 100%}}

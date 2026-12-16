@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=73">
+<link rel="stylesheet" href="css/site.css?v=74">
 </head>
 <body>
 
@@ -207,8 +207,14 @@
     <div class="sh sh-center rv">
       <p class="sh-label">Lessons · 課程</p>
       <h2>課程籌備中。</h2>
-      <p class="sh-lead">小班制的鉤針課程正在準備中，開課時會第一時間寫信通知你。</p>
-      <a class="more" href="mailto:sharon1062001@gmail.com?subject=%E9%96%8B%E8%AA%B2%E9%80%9A%E7%9F%A5%E7%99%BB%E8%A8%98&body=%E6%88%91%E6%83%B3%E5%9C%A8%E9%96%8B%E8%AA%B2%E6%99%82%E6%94%B6%E5%88%B0%E9%80%9A%E7%9F%A5%E3%80%82">登記開課通知 →</a>
+      <p class="sh-lead">小班制的鉤針課程正在準備中。留下 Email，開課時第一時間通知你。</p>
+      <form class="cs-form" id="courseForm">
+        <label class="sr" for="csEmail">Email</label>
+        <input type="email" id="csEmail" name="email" placeholder="you@example.com" required autocomplete="email">
+        <input type="checkbox" name="botcheck" class="ct-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">開課時通知我</button>
+      </form>
+      <p class="cs-note" id="courseNote" role="status" aria-live="polite">只會用來寄開課通知，不會寄其他廣告。</p>
     </div>
   </div>
 </section>
@@ -240,7 +246,8 @@
       <p class="sh-lead">填好表單，或直接寫信給我，通常兩個工作天內回覆。</p>
       <ul class="ct-links">
         <li><a href="mailto:sharon1062001@gmail.com">sharon1062001@gmail.com →</a></li>
-        <li><span>Instagram（準備中）</span></li>
+        <li><a href="https://www.instagram.com/shiuan20241117/" target="_blank" rel="noopener">Instagram　@shiuan20241117 ↗</a></li>
+        <li><a href="https://www.threads.com/@shiuan20241117" target="_blank" rel="noopener">Threads　@shiuan20241117 ↗</a></li>
       </ul>
     </div>
     <form class="ct-form rv d1" id="customForm">
@@ -279,6 +286,7 @@
     <div class="ft-top">
       <img src="images/brand/badge-light.png" alt="Shiuan Craft" class="ft-logo">
       <nav class="ft-nav" aria-label="頁尾選單"><a href="#works">作品</a><a href="#custom">客製訂製</a><a href="#knowledge">編織知識</a><a href="#courses">課程</a><a href="#faq">FAQ</a><a href="#contact">聯絡</a></nav>
+      <nav class="ft-social" aria-label="社群"><a href="https://www.instagram.com/shiuan20241117/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.threads.com/@shiuan20241117" target="_blank" rel="noopener">Threads ↗</a></nav>
     </div>
     <div class="ft-bottom"><span>© 2026 Shiuan Craft · Handmade with Warmth</span><span>部分示範照片來源 Unsplash / Pexels</span></div>
   </div>
@@ -431,6 +439,26 @@ document.getElementById('customForm').addEventListener('submit',async e=>{
     btn.disabled=false;btn.textContent='送出訊息 →';
     const body=`你好，我是 ${data['姓名']}（${data.Email}）。\n我想訂做：${data['想訂做']}\n預算：${data['預算']}\n希望完成日期：${data['希望完成日期']}\n\n${f.get('msg')||''}`;
     formNote.innerHTML=`抱歉，訊息沒有送出成功。可以<a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}">改用 Email 寄給我 →</a>`;
+  }
+});
+
+/* ---------- 課程：開課通知登記，填 Email 按一下就寄到信箱（同樣用 Web3Forms） ---------- */
+document.getElementById('courseForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.target,f=new FormData(form),btn=form.querySelector('button'),note=document.getElementById('courseNote');
+  if(f.get('botcheck'))return;
+  const email=f.get('email');
+  btn.disabled=true;btn.textContent='登記中…';
+  try{
+    const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'【Shiuan Craft】開課通知登記',from_name:'Shiuan Craft 官網',replyto:email,'Email':email,'登記內容':'想在開課時收到通知'})});
+    const j=await r.json();
+    if(!r.ok||!j.success)throw new Error(j.message||r.status);
+    form.reset();btn.textContent='已登記 ✓';
+    note.textContent=`登記好了！開課時會寄信到 ${email}。`;
+  }catch(err){
+    btn.disabled=false;btn.textContent='開課時通知我';
+    note.innerHTML=`抱歉，登記沒有成功。可以<a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('開課通知登記')}&body=${encodeURIComponent('我想在開課時收到通知。')}">改用 Email 告訴我 →</a>`;
   }
 });
 
