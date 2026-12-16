@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter
 .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
 .hero-pics{position:relative;aspect-ratio:1/1.02}
 .hp-main{position:absolute;left:8%;top:0;width:72%;height:86%;border-radius:var(--r-l);overflow:hidden;box-shadow:var(--shadow)}
-.hp-sm{position:absolute;width:34%;aspect-ratio:1;border-radius:var(--r-m);overflow:hidden;border:6px solid var(--white);box-shadow:var(--shadow)}
+.hp-sm{position:absolute;width:34%;aspect-ratio:1;border-radius:var(--r-m);overflow:hidden;border:3px solid var(--white);box-shadow:var(--shadow)}
 .hp-sm.a{right:0;top:12%}
 .hp-sm.b{left:0;bottom:0}
 .hero-pics img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
@@ -607,7 +607,7 @@ body>section>.wrap,body>footer>.wrap,.panels>.panel{position:relative;z-index:1}
 .hero-title{margin:20px 0 22px}
 .hero-btns{gap:34px;margin-top:44px}
 .hp-main{box-shadow:none}
-.hp-sm{box-shadow:none;border-width:6px}
+.hp-sm{box-shadow:none;border-width:3px}
 /* 浮動提示卡：改成細框、無重陰影 */
 .next{box-shadow:0 0 0 1px var(--line);border-radius:var(--r-s)}
 .next .thumb{border-radius:10px}

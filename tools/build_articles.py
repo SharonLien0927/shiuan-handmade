@@ -82,7 +82,7 @@ HEAD = '''<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{p}css/site.css?v=75">
+<link rel="stylesheet" href="{p}css/site.css?v=76">
 <link rel="stylesheet" href="{p}css/article.css">
 </head>
 <body>
