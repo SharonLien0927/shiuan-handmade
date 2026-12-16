@@ -76,18 +76,18 @@ HEAD = '''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}｜Shiuan Craft</title>
+<title>{title}｜Shiuan Handmade</title>
 <link rel="icon" type="image/png" href="{p}images/brand/favicon.png">
 <meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{p}css/site.css">
+<link rel="stylesheet" href="{p}css/site.css?v=75">
 <link rel="stylesheet" href="{p}css/article.css">
 </head>
 <body>
 <header class="topnav solid" id="topnav">
-  <a class="tn-logo" href="{p}index.html" aria-label="Shiuan Craft 首頁"><img class="lg-light" src="{p}images/brand/mark-light.png" alt=""><img class="lg-dark" src="{p}images/brand/mark-dark.png" alt="">Shiuan Craft</a>
+  <a class="tn-logo" href="{p}index.html" aria-label="Shiuan Handmade 首頁"><img class="lg-light" src="{p}images/brand/mark-light.png" alt=""><img class="lg-dark" src="{p}images/brand/mark-dark.png" alt="">Shiuan Handmade</a>
   <nav class="tn-links" aria-label="主選單">
     <a href="{p}works.html">作品</a><a href="{p}index.html#custom">客製訂製</a>
     <a href="{p}articles.html" class="on">編織知識</a><a href="{p}index.html#courses">課程</a><a href="{p}index.html#faq">FAQ</a>
@@ -105,12 +105,12 @@ HEAD = '''<!doctype html>
 FOOT = '''<footer>
   <div class="wrap">
     <div class="top">
-      <div class="news"><img src="{p}images/brand/badge-color.png" alt="Shiuan Craft" style="width:130px;margin-bottom:26px"><h3>來織點什麼吧。</h3></div>
+      <div class="news"><img src="{p}images/brand/badge-color.png" alt="Shiuan Handmade" style="width:130px;margin-bottom:26px"><h3>來織點什麼吧。</h3></div>
       <div><h4>選單</h4><ul><li><a href="{p}index.html">首頁</a></li><li><a href="{p}index.html#custom">客製訂製</a></li><li><a href="{p}works.html">作品</a></li><li><a href="{p}articles.html">編織知識</a></li><li><a href="{p}index.html#courses">課程</a></li></ul></div>
       <div><h4>聯絡</h4><ul><li><a href="mailto:sharon1062001@gmail.com">sharon1062001@gmail.com</a></li><li><a href="https://www.instagram.com/shiuan20241117/" target="_blank" rel="noopener">Instagram ↗</a></li><li><a href="https://www.threads.com/@shiuan20241117" target="_blank" rel="noopener">Threads ↗</a></li></ul></div>
     </div>
-    <div class="giant">Shiuan Craft</div>
-    <div class="bottom"><span>© 2026 Shiuan Craft · Handmade with Warmth</span><span>隱私權政策 · 退換貨說明</span></div>
+    <div class="giant">Shiuan Handmade</div>
+    <div class="bottom"><span>© 2026 Shiuan Handmade · Made with Warmth</span><span>隱私權政策 · 退換貨說明</span></div>
   </div>
 </footer>
 <script>
@@ -184,7 +184,7 @@ def build():
 
     cards = ''.join(f'''<a class="al-card rv in" href="articles/{a['slug']}.html"><div class="ph"><img src="{a['cover']}" alt="{html.escape(a['title'])}" loading="lazy"></div>
       <small>{html.escape(a['category'])} · 閱讀約 {a['read']} 分鐘</small><h3>{html.escape(a['title'])}</h3><p>{inline(a['summary'])}</p></a>''' for a in arts)
-    lst = HEAD.format(title='編織知識', desc='Shiuan Craft 的鉤針小知識：術語對照、縮寫、織圖與選線。', p='') + f'''
+    lst = HEAD.format(title='編織知識', desc='Shiuan Handmade 的鉤針小知識：術語對照、縮寫、織圖與選線。', p='') + f'''
 <section class="ar-head" style="padding-bottom:30px">
   <div class="wrap" style="display:block">
     <p class="eyebrow">編織知識 · Crochet Notes</p>

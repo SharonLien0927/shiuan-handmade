@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shiuan Craft｜編織手作</title>
+<title>Shiuan Handmade｜編織手作</title>
 <link rel="icon" type="image/png" href="images/brand/favicon.png">
-<meta name="description" content="Shiuan Craft — Handmade with Warmth。編織作品、客製訂製與編織知識。">
+<meta name="description" content="Shiuan Handmade — Handmade with Warmth。編織作品、客製訂製與編織知識。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=74">
+<link rel="stylesheet" href="css/site.css?v=75">
 </head>
 <body>
 
 <header class="topnav" id="topnav">
-  <a class="tn-logo" href="#top" aria-label="Shiuan Craft 首頁"><img class="lg-light" src="images/brand/mark-light.png" alt=""><img class="lg-dark" src="images/brand/mark-dark.png" alt="">Shiuan Craft</a>
+  <a class="tn-logo" href="#top" aria-label="Shiuan Handmade 首頁"><img class="lg-light" src="images/brand/mark-light.png" alt=""><img class="lg-dark" src="images/brand/mark-dark.png" alt="">Shiuan Handmade</a>
   <nav class="tn-links" id="tnLinks" aria-label="主選單">
     <a href="#works" data-s="works">作品</a>
     <a href="#custom" data-s="custom">客製訂製</a>
@@ -33,7 +33,7 @@
 
 
 <!-- OPENING（開場：線條毛線球；右下方的線頭會接到背景毛線，一路往下延伸） -->
-<section class="opening" id="opening" aria-label="Shiuan Craft">
+<section class="opening" id="opening" aria-label="Shiuan Handmade">
   <div class="op-stage">
     <svg class="op-ring" id="opRing" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
     <div class="op-disc"></div>
@@ -41,7 +41,7 @@
     <i class="op-anchor" id="yarnAnchor"></i>
   </div>
   <p class="op-tag">一針一線，<br>慢慢織出<br>生活的溫度。</p>
-  <p class="op-brand">Shiuan Craft<small>Handmade with Warmth</small></p>
+  <p class="op-brand">Shiuan<small>Handmade with Warmth</small></p>
   <a class="op-scroll" href="#top">Scroll<span></span></a>
 </section>
 
@@ -50,7 +50,7 @@
   <div class="hero-in wrap">
     <div class="hero-txt">
       <p class="sh-label">Handmade with Warmth</p>
-      <h1 class="hero-title">Shiuan<br>Craft</h1>
+      <h1 class="hero-title">Shiuan<br>Handmade</h1>
       <p class="tag">一針一線，慢慢織出生活的溫度。</p>
       <div class="hero-btns"><a href="works.html" class="more">看作品 →</a><a href="#contact" class="more">客製諮詢 →</a></div>
     </div>
@@ -284,11 +284,11 @@
 <footer class="ft">
   <div class="wrap">
     <div class="ft-top">
-      <img src="images/brand/badge-light.png" alt="Shiuan Craft" class="ft-logo">
+      <img src="images/brand/badge-light.png" alt="Shiuan Handmade" class="ft-logo">
       <nav class="ft-nav" aria-label="頁尾選單"><a href="#works">作品</a><a href="#custom">客製訂製</a><a href="#knowledge">編織知識</a><a href="#courses">課程</a><a href="#faq">FAQ</a><a href="#contact">聯絡</a></nav>
       <nav class="ft-social" aria-label="社群"><a href="https://www.instagram.com/shiuan20241117/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.threads.com/@shiuan20241117" target="_blank" rel="noopener">Threads ↗</a></nav>
     </div>
-    <div class="ft-bottom"><span>© 2026 Shiuan Craft · Handmade with Warmth</span><span>部分示範照片來源 Unsplash / Pexels</span></div>
+    <div class="ft-bottom"><span>© 2026 Shiuan Handmade · Made with Warmth</span><span>部分示範照片來源 Unsplash / Pexels</span></div>
   </div>
 </footer>
 
@@ -423,8 +423,8 @@ document.getElementById('customForm').addEventListener('submit',async e=>{
   e.preventDefault();
   const form=e.target,f=new FormData(form),btn=form.querySelector('button[type=submit]');
   if(f.get('botcheck'))return;                                   // 機器人才會勾的隱藏欄位
-  const subject=`【Shiuan Craft】客製訂製諮詢｜${f.get('type')}`;
-  const data={access_key:WEB3FORMS_KEY,subject,from_name:'Shiuan Craft 官網',replyto:f.get('email'),
+  const subject=`【Shiuan Handmade】客製訂製諮詢｜${f.get('type')}`;
+  const data={access_key:WEB3FORMS_KEY,subject,from_name:'Shiuan Handmade 官網',replyto:f.get('email'),
     '姓名':f.get('name'),'Email':f.get('email'),'想訂做':f.get('type'),'預算':f.get('budget'),
     '希望完成日期':f.get('date')||'未定','想告訴我的事':f.get('msg')||'（未填寫）'};
   btn.disabled=true;btn.textContent='送出中…';formNote.textContent='';
@@ -451,7 +451,7 @@ document.getElementById('courseForm').addEventListener('submit',async e=>{
   btn.disabled=true;btn.textContent='登記中…';
   try{
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'【Shiuan Craft】開課通知登記',from_name:'Shiuan Craft 官網',replyto:email,'Email':email,'登記內容':'想在開課時收到通知'})});
+      body:JSON.stringify({access_key:WEB3FORMS_KEY,subject:'【Shiuan Handmade】開課通知登記',from_name:'Shiuan Handmade 官網',replyto:email,'Email':email,'登記內容':'想在開課時收到通知'})});
     const j=await r.json();
     if(!r.ok||!j.success)throw new Error(j.message||r.status);
     form.reset();btn.textContent='已登記 ✓';

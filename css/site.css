@@ -1,4 +1,4 @@
-/* Shiuan Craft — shared site styles (index.html, works.html, articles)
+/* Shiuan Handmade — shared site styles (index.html, works.html, articles)
    風格：日系清爽｜白底＋淺灰藍＋霧藍重點色、大圓角卡片、柔和陰影、字距寬的無襯線字 */
 :root{
   --white:#ffffff;
@@ -673,3 +673,7 @@ body>section>.wrap,body>footer>.wrap,.panels>.panel{position:relative;z-index:1}
 .cs-note{margin:12px 0 0;font-size:12px;color:var(--muted);text-align:center}
 .cs-note a{color:var(--blue);border-bottom:1px solid currentColor}
 @media (max-width:520px){.cs-form button{flex:1 1 100%}}
+
+/* 品牌名改成 Shiuan Handmade 後字比較長：大標與頁尾大字依螢幕寬度縮小，避免超出畫面 */
+.hero-title{font-size:min(clamp(48px,7vw,96px),12.6vw)}
+footer .giant{font-size:clamp(26px,7.2vw,100px)}
